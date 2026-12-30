@@ -29,11 +29,19 @@ body { font: 500 16px/1.45 Poppins, system-ui, sans-serif; color: var(--cream); 
 
 header, #about { position: absolute; left: calc(var(--edge) + env(safe-area-inset-left)); pointer-events: none; }
 header { top: calc(var(--edge) * .8 + env(safe-area-inset-top)); }
-h1, h2, .hindi, .soon, #act { font-family: Yatra, serif; font-weight: 400; line-height: 1.05; }
+h1, h2, .hindi, .soon, #join, #act { font-family: Yatra, serif; font-weight: 400; line-height: 1.05; }
 h1 { font-size: clamp(40px, 11.5vmin, 104px); letter-spacing: .005em; text-shadow: 0 .04em 0 rgb(22 11 8 / .75); }
 .hindi { font-size: clamp(17px, 4.2vmin, 36px); line-height: 1.5; color: var(--gold); text-shadow: 0 .06em 0 rgb(22 11 8 / .75); }
-.soon { display: inline-block; margin-top: .35em; padding: .26em .6em .2em; font-size: clamp(22px, 5.4vmin, 46px); color: #fff0c2;
+.signs { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin-top: 12px; }
+.soon { padding: .26em .6em .2em; font-size: clamp(22px, 5.4vmin, 46px); color: #fff0c2;
   background: var(--red); border: .1em solid var(--gold); border-radius: .16em; box-shadow: 0 .1em .4em rgb(22 11 8 / .35); }
+
+#join { pointer-events: auto; padding: .42em .7em .32em; font-size: clamp(20px, 4vmin, 34px); color: var(--ink); background: var(--gold); border-radius: 10px; box-shadow: 0 4px 0 #8f5a0e, 0 6px 14px rgb(22 11 8 / .35); }
+#join:hover { background: #ffc04a; }
+#join:active { transform: translateY(3px); box-shadow: 0 1px 0 #8f5a0e; }
+nav { display: flex; flex-wrap: wrap; gap: 0 22px; margin-top: 12px; font-weight: 700; font-size: 15px; text-shadow: 0 1px 3px rgb(22 11 8 / .9); }
+nav a { pointer-events: auto; padding: 8px 0; color: var(--cream); text-underline-offset: .25em; text-decoration-color: var(--gold); }
+nav a:hover { color: var(--gold); }
 
 #about { bottom: calc(var(--edge) + env(safe-area-inset-bottom)); width: min(440px, 46vw); }
 .words { text-shadow: 0 1px 3px rgb(22 11 8 / .8); }
@@ -46,7 +54,7 @@ h2 { font-size: clamp(34px, 8.4vmin, 72px); white-space: nowrap; }
 #dots i.on { background: var(--gold); }
 
 button { font: inherit; color: inherit; border: 0; cursor: pointer; touch-action: manipulation; }
-button:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+button:focus-visible, a:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
 .arrow { pointer-events: auto; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: rgb(22 11 8 / .55); }
 .arrow:hover { background: rgb(22 11 8 / .8); }
 .arrow svg { width: 24px; fill: none; stroke: currentColor; stroke-width: 3.4; stroke-linecap: round; stroke-linejoin: round; }
@@ -65,12 +73,40 @@ button:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
 [hidden] { display: none !important; }
 .noscript { position: absolute; left: 0; right: 0; top: 45%; padding: 12px; text-align: center; background: rgb(22 11 8 / .8); }
 
+/* The rider's account: a page of the ride book over the stall. */
+dialog { margin: auto; width: min(430px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); padding: 24px; overflow-y: auto; color: var(--ink); background: var(--cream); border: 6px solid var(--red); border-radius: 14px; box-shadow: 0 18px 50px rgb(22 11 8 / .5); }
+dialog::backdrop { background: rgb(22 11 8 / .6); }
+dialog h2 { font-size: 38px; color: var(--red); }
+dialog p { margin-top: 10px; }
+dialog a, .text { color: #9a1c12; }
+dialog button:focus-visible, dialog a:focus-visible, dialog input:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+#shut { position: absolute; top: 10px; right: 10px; width: 44px; height: 44px; padding: 10px; background: none; }
+#shut svg { display: block; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; }
+label { display: block; margin-top: 10px; font-weight: 700; font-size: 15px; }
+input { width: 100%; height: 48px; padding: 0 14px; font: inherit; color: inherit; background: #fffaf0; border: 2px solid #a98a5b; border-radius: 8px; }
+.plate { display: flex; align-items: center; justify-content: center; gap: 12px; width: 100%; min-height: 50px; margin-top: 16px; font-weight: 700; color: var(--ink); background: var(--gold); border-radius: 10px; }
+.plate:hover { background: #ffc04a; }
+.plate.pale { background: #fff; border: 2px solid #a98a5b; }
+.plate.pale:hover { background: #fff6e0; }
+.plate svg { width: 22px; }
+dialog button:disabled { opacity: .55; cursor: default; }
+.or { text-align: center; font-size: 15px; }
+.also { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 18px; }
+.text { padding: 9px 0; font-weight: 700; font-size: 15px; text-decoration: underline; text-underline-offset: .2em; background: none; }
+.fine { font-size: 13px; }
+#who { overflow-wrap: anywhere; }
+#say { font-weight: 700; }
+#say:empty { display: none; }
+#say.bad { color: #9a1c12; }
+
 /* A phone held upright. */
 @media (max-aspect-ratio: 1/1) {
   .fill { object-position: 50% 50%; }
   .dusk { background: linear-gradient(to top, rgb(22 11 8 / .92) 4%, rgb(22 11 8 / .62) 24%, transparent 46%), linear-gradient(to bottom, rgb(22 11 8 / .34), transparent 34%); }
   header { right: var(--edge); text-align: center; }
   h1 { font-size: min(12vw, 96px); white-space: nowrap; }
+  .signs, nav { justify-content: center; }
+  nav { margin-top: 6px; gap: 0 18px; }
   #about { right: var(--edge); width: auto; bottom: calc(var(--edge) + 158px + env(safe-area-inset-bottom)); text-align: center;
     display: grid; grid-template-columns: 48px 1fr 48px; align-items: center; gap: 10px 6px; }
   .words { grid-area: 1 / 2; } #prev { grid-area: 1 / 1; } #next { grid-area: 1 / 3; } #dots { grid-area: 2 / 2; justify-content: center; }
@@ -82,7 +118,7 @@ button:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
 }
 /* A phone on its side. */
 @media (min-aspect-ratio: 1/1) and (max-height: 480px) {
-  h1 { font-size: 13vh; } .hindi { font-size: 5vh; } .soon { font-size: 6.6vh; }
+  h1 { font-size: 13vh; } .hindi { font-size: 5vh; } .soon { font-size: 6.6vh; } #join { font-size: 5.6vh; } .signs, nav { margin-top: 6px; } nav { font-size: 14px; }
   h2 { font-size: 34px; } #line { font-size: 14px; margin-top: 0; } #kind { font-size: 14px; }
   .turn { margin-top: 6px; } .arrow { width: 44px; height: 44px; }
   #go { padding-top: 10px; } #act { font-size: 32px; }

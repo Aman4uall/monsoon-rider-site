@@ -96,7 +96,7 @@ $("prev").onclick = () => show(now - 1);
 $("next").onclick = () => show(now + 1);
 
 stage.addEventListener("pointerdown", (e) => {
-  if (e.button || e.target.closest("button")) return;
+  if (e.button || e.target.closest("button, a")) return;
   drag = { id: e.pointerId, x: e.clientX, y: e.clientY, from: shown, t: e.timeStamp, dx: 0 };
   stage.setPointerCapture(e.pointerId);
   stage.classList.add("held");
@@ -294,10 +294,11 @@ go.addEventListener("click", () => { if (!engine.on) { press(); lift(); } });
 stopBtn.onclick = () => { engine.stop(); go.focus({ preventScroll: true }); };
 
 addEventListener("keydown", (e) => {
+  if (document.querySelector("dialog[open]")) return;
   if (e.key === "ArrowLeft") show(now - 1);
   else if (e.key === "ArrowRight") show(now + 1);
   else if (e.key === "Escape" && engine.on) engine.stop();
-  else if ((e.key === " " || e.key === "Enter" || e.key === "ArrowUp") && !(e.target.closest && e.target.closest("button:not(#go)"))) {
+  else if ((e.key === " " || e.key === "Enter" || e.key === "ArrowUp") && !(e.target.closest && e.target.closest("button:not(#go), a"))) {
     e.preventDefault();
     if (!e.repeat) { held = true; press(); }
   }

@@ -1,0 +1,50 @@
+/* The pages to read: the paper and the painted letters of the game's own ride book. */
+@font-face { font-family: Yatra; src: url(fonts/yatra.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: Poppins; font-weight: 500; src: url(fonts/poppins-medium.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: Poppins; font-weight: 700; src: url(fonts/poppins-bold.woff2) format("woff2"); font-display: swap; }
+:root { --cream: #fbf1da; --gold: #fdb52c; --red: #b8261a; --ink: #2a150c; --line: #dcc9a0; --edge: clamp(16px, 4vw, 40px); }
+* { box-sizing: border-box; margin: 0; }
+body { font: 500 17px/1.65 Poppins, system-ui, sans-serif; color: var(--ink); background: var(--cream); overflow-wrap: break-word; }
+a { color: #9a1c12; text-underline-offset: .18em; }
+a:hover { color: var(--ink); }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+.top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 28px; padding: 12px var(--edge); color: var(--cream); background: var(--red); border-bottom: 5px solid var(--gold); }
+.top a { color: inherit; text-decoration: none; }
+.top a:focus-visible { outline-color: #fff; }
+.logo { font: 400 30px/1.2 Yatra, serif; }
+nav { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 22px; font-weight: 700; font-size: 15px; }
+nav a { padding: 8px 0; }
+nav a:hover, nav [aria-current] { text-decoration: underline; text-decoration-thickness: 3px; text-decoration-color: var(--gold); }
+nav .join { padding: 6px 14px; color: var(--ink); background: var(--gold); border-radius: 8px; }
+main { max-width: 1040px; margin: 0 auto; padding: clamp(28px, 5vw, 56px) var(--edge) 64px; }
+h1, h2 { font-family: Yatra, serif; font-weight: 400; line-height: 1.12; text-wrap: balance; }
+h1 { font-size: clamp(36px, 6vw, 60px); color: var(--red); max-width: 16em; }
+h2 { font-size: clamp(27px, 3.6vw, 36px); margin-top: 1.5em; }
+main > p, main > ul, main > ol { max-width: 42em; margin-top: .9em; }
+main > .lead { font-size: 1.16em; line-height: 1.55; margin-top: .8em; }
+li { margin-top: .45em; }
+li::marker { color: var(--red); font-weight: 700; }
+ul, ol { padding-left: 1.3em; }
+.small { font-size: 14px; }
+img { display: block; max-width: 100%; height: auto; border-radius: 10px; }
+figure { margin-top: 1.6em; }
+figcaption { font-size: 14px; margin-top: .5em; }
+table { width: 100%; max-width: 46em; margin-top: 1.4em; border-collapse: collapse; }
+th, td { padding: .6em .9em .6em 0; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+th { font-size: 14px; color: #9a1c12; }
+td:last-child, th:last-child { padding-right: 0; }
+.bike { display: grid; grid-template-columns: 5fr 6fr; gap: clamp(20px, 3.5vw, 44px); align-items: start; margin-top: 56px; }
+.bike h2 { margin-top: 0; }
+.bike h2 span { font-family: inherit; font-size: .62em; color: var(--red); white-space: nowrap; }
+.bike p { margin-top: .8em; }
+.kind { font-weight: 700; color: #9a1c12; }
+.bike .kind { margin-top: 0; }
+dl { display: flex; flex-wrap: wrap; gap: 8px 26px; margin-top: 12px; }
+dt { font-size: 13px; }
+dd { margin: 0; font: 400 25px/1.1 Yatra, serif; white-space: nowrap; }
+footer { padding: 26px var(--edge) 34px; background: var(--ink); color: var(--cream); }
+footer p { max-width: 960px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 6px 24px; }
+footer .small { margin-top: 12px; }
+footer a { color: var(--cream); padding: 6px 0; }
+footer a:hover { color: var(--gold); }
+@media (max-width: 720px) { .bike { grid-template-columns: 1fr; gap: 16px; } body { font-size: 16px; } nav { gap: 2px 18px; } }
