@@ -1,0 +1,89 @@
+/* The look of the game's own first screen: a tea stall by a ghat road, painted lettering, one big plate to press. */
+@font-face { font-family: Yatra; src: url(fonts/yatra.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: Poppins; font-weight: 500; src: url(fonts/poppins-medium.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: Poppins; font-weight: 700; src: url(fonts/poppins-bold.woff2) format("woff2"); font-display: swap; }
+
+:root {
+  --cream: #fbf1da;
+  --gold: #fdb52c;
+  --red: #b8261a;
+  --ink: #2a150c;
+  --edge: clamp(16px, 3.2vmin, 40px);
+}
+* { box-sizing: border-box; margin: 0; }
+html, body { height: 100%; overflow: hidden; overscroll-behavior: none; background: #d9905f; }
+body { font: 500 16px/1.45 Poppins, system-ui, sans-serif; color: var(--cream); -webkit-tap-highlight-color: transparent; }
+
+#stage { position: fixed; inset: 0; overflow: hidden; touch-action: pan-y pinch-zoom; cursor: grab; user-select: none; -webkit-user-select: none; }
+#stage.held { cursor: grabbing; }
+
+/* The empty place and every bike are photographed from the same spot, so they fit when they are laid out alike. */
+.fill { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 58% 38%; pointer-events: none; }
+#row { position: absolute; inset: 0; pointer-events: none; }
+.bike { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; will-change: transform; }
+.bike.ready { opacity: 1; }
+
+.dusk { position: absolute; inset: 0; pointer-events: none; background:
+  linear-gradient(to top, rgb(22 11 8 / .88), transparent 46%),
+  linear-gradient(to right, rgb(22 11 8 / .42), transparent 48%); }
+
+header, #about { position: absolute; left: calc(var(--edge) + env(safe-area-inset-left)); pointer-events: none; }
+header { top: calc(var(--edge) * .8 + env(safe-area-inset-top)); }
+h1, h2, .hindi, .soon, #act { font-family: Yatra, serif; font-weight: 400; line-height: 1.05; }
+h1 { font-size: clamp(40px, 11.5vmin, 104px); letter-spacing: .005em; text-shadow: 0 .04em 0 rgb(22 11 8 / .75); }
+.hindi { font-size: clamp(17px, 4.2vmin, 36px); line-height: 1.5; color: var(--gold); text-shadow: 0 .06em 0 rgb(22 11 8 / .75); }
+.soon { display: inline-block; margin-top: .35em; padding: .26em .6em .2em; font-size: clamp(22px, 5.4vmin, 46px); color: #fff0c2;
+  background: var(--red); border: .1em solid var(--gold); border-radius: .16em; box-shadow: 0 .1em .4em rgb(22 11 8 / .35); }
+
+#about { bottom: calc(var(--edge) + env(safe-area-inset-bottom)); width: min(440px, 46vw); }
+.words { text-shadow: 0 1px 3px rgb(22 11 8 / .8); }
+#kind { font-weight: 700; color: var(--gold); }
+h2 { font-size: clamp(34px, 8.4vmin, 72px); white-space: nowrap; }
+#line { max-width: 24em; margin-top: .3em; }
+.turn { display: flex; align-items: center; gap: 14px; margin-top: 14px; }
+#dots { display: flex; gap: 8px; }
+#dots i { width: 8px; height: 8px; border-radius: 50%; background: rgb(251 241 218 / .38); }
+#dots i.on { background: var(--gold); }
+
+button { font: inherit; color: inherit; border: 0; cursor: pointer; touch-action: manipulation; }
+button:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+.arrow { pointer-events: auto; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: rgb(22 11 8 / .55); }
+.arrow:hover { background: rgb(22 11 8 / .8); }
+.arrow svg { width: 24px; fill: none; stroke: currentColor; stroke-width: 3.4; stroke-linecap: round; stroke-linejoin: round; }
+
+#engine { position: absolute; right: calc(var(--edge) + env(safe-area-inset-right)); bottom: calc(var(--edge) + env(safe-area-inset-bottom)); display: flex; flex-direction: column; align-items: flex-end; gap: 10px; }
+#go { position: relative; width: clamp(230px, 24vw, 330px); padding: 14px 24px 26px; text-align: left; color: var(--ink); background: var(--gold); border-radius: 12px;
+  box-shadow: inset 0 0 0 4px var(--gold), inset 0 0 0 6px var(--red), 0 6px 0 #8f5a0e, 0 10px 24px rgb(22 11 8 / .4); touch-action: none; }
+#go:hover { background: #ffc04a; }
+#go:active, #go.down { transform: translateY(4px); box-shadow: inset 0 0 0 4px var(--gold), inset 0 0 0 6px var(--red), 0 2px 0 #8f5a0e, 0 4px 12px rgb(22 11 8 / .4); }
+#act { display: block; font-size: clamp(34px, 6.4vmin, 50px); }
+#hint { display: block; font-weight: 700; font-size: 15px; }
+#revs { position: absolute; left: 24px; right: 24px; bottom: 15px; height: 6px; border-radius: 3px; overflow: hidden; background: rgb(42 21 12 / .22); }
+#revs b { display: block; height: 100%; background: var(--red); transform: scaleX(0); transform-origin: left; }
+#stop { padding: 9px 16px; font-weight: 700; font-size: 15px; border-radius: 24px; background: rgb(22 11 8 / .6); }
+#stop:hover { background: rgb(22 11 8 / .85); }
+[hidden] { display: none !important; }
+.noscript { position: absolute; left: 0; right: 0; top: 45%; padding: 12px; text-align: center; background: rgb(22 11 8 / .8); }
+
+/* A phone held upright. */
+@media (max-aspect-ratio: 1/1) {
+  .fill { object-position: 50% 50%; }
+  .dusk { background: linear-gradient(to top, rgb(22 11 8 / .92) 4%, rgb(22 11 8 / .62) 24%, transparent 46%), linear-gradient(to bottom, rgb(22 11 8 / .34), transparent 34%); }
+  header { right: var(--edge); text-align: center; }
+  h1 { font-size: min(12vw, 96px); white-space: nowrap; }
+  #about { right: var(--edge); width: auto; bottom: calc(var(--edge) + 158px + env(safe-area-inset-bottom)); text-align: center;
+    display: grid; grid-template-columns: 48px 1fr 48px; align-items: center; gap: 10px 6px; }
+  .words { grid-area: 1 / 2; } #prev { grid-area: 1 / 1; } #next { grid-area: 1 / 3; } #dots { grid-area: 2 / 2; justify-content: center; }
+  #line { margin-inline: auto; }
+  .turn { display: contents; }
+  #engine { left: var(--edge); right: var(--edge); align-items: stretch; }
+  #go { width: 100%; text-align: center; }
+  #stop { position: absolute; right: 0; bottom: calc(100% + 8px); left: 50%; width: max-content; transform: translateX(-50%); z-index: 1; }
+}
+/* A phone on its side. */
+@media (min-aspect-ratio: 1/1) and (max-height: 480px) {
+  h1 { font-size: 13vh; } .hindi { font-size: 5vh; } .soon { font-size: 6.6vh; }
+  h2 { font-size: 34px; } #line { font-size: 14px; margin-top: 0; } #kind { font-size: 14px; }
+  .turn { margin-top: 6px; } .arrow { width: 44px; height: 44px; }
+  #go { padding-top: 10px; } #act { font-size: 32px; }
+}

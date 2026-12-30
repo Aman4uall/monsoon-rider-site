@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Monsoon Rider – Coming soon</title>
+<meta name="description" content="Monsoon Rider is a motorcycle game set on the highways and ghats of India. Coming soon. Swipe through the bikes and hear every engine.">
+<meta name="theme-color" content="#5f8fc4">
+<link rel="canonical" href="https://monsoonrider.com/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Monsoon Rider – Coming soon">
+<meta property="og:description" content="Swipe through the bikes and hear every engine.">
+<meta property="og:url" content="https://monsoonrider.com/">
+<meta property="og:image" content="https://monsoonrider.com/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/yatra.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="stage" aria-label="The bikes of Monsoon Rider">
+  <picture>
+    <source media="(max-aspect-ratio: 1/1)" srcset="bikes/tall.webp">
+    <img class="fill" src="bikes/wide.webp" alt="" draggable="false">
+  </picture>
+  <div id="row"></div>
+  <div class="dusk"></div>
+
+  <header>
+    <h1>Monsoon Rider</h1>
+    <p class="hindi" lang="mr">मान्सून रायडर</p>
+    <p class="soon">Coming soon</p>
+  </header>
+
+  <section id="about">
+    <div class="words" aria-live="polite">
+      <p id="kind">Classic single</p>
+      <h2 id="name">Megh 350</h2>
+      <p id="line">Heavy, calm and thumping. Made for the open highway.</p>
+    </div>
+    <div class="turn">
+      <button id="prev" class="arrow" aria-label="Previous bike"><svg viewBox="0 0 24 24"><path d="M15 4 7 12l8 8"/></svg></button>
+      <div id="dots" aria-hidden="true"></div>
+      <button id="next" class="arrow" aria-label="Next bike"><svg viewBox="0 0 24 24"><path d="m9 4 8 8-8 8"/></svg></button>
+    </div>
+  </section>
+
+  <section id="engine">
+    <button id="stop" hidden>Stop engine</button>
+    <button id="go">
+      <strong id="act">Start</strong>
+      <span id="hint">Hear this engine</span>
+      <i id="revs"><b></b></i>
+    </button>
+  </section>
+  <noscript><p class="noscript">Turn on JavaScript to swipe through the bikes and hear them.</p></noscript>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
